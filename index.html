@@ -72,7 +72,7 @@ let MEM=null;
 let BL={};
 function load(){try{const s=localStorage.getItem("pnand_db");if(s){const j=JSON.parse(s);BL=j.BL||{};return j.DB||j}}catch(e){}return MEM||{users:{},news:[],counter:0,admin:{}}}
 let DB=load();
-/* Shared store: claude.ai db (same data on phone and desktop); localStorage fallback */
+/* Shared store: pnand-database1 db (same data on phone and desktop); localStorage fallback */
 let cdb=null,LAST={},PUSH=Promise.resolve();
 async function initDb(){try{if(typeof claude!=="undefined")cdb=await claude.use("db")}catch(e){}if(cdb)await sync(true)}
 async function sync(first){if(!first)await READY;if(!cdb)return;try{await PUSH;
